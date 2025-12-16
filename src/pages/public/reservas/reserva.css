@@ -1,0 +1,121 @@
+.carousel-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;  /* Garante que as setas fiquem no centro */
+}
+
+.card-container {
+  display: flex;
+  gap: 16px;                /* Menor gap em telas pequenas */
+  overflow-x: hidden;       
+  scroll-behavior: smooth;
+  padding: 1rem 0;
+  width: 100%;
+  max-width: 100%;          /* Garante que não ultrapasse a tela */
+}
+
+.card {
+  min-width: 240px;         
+  max-width: 280px;         
+  flex: 0 0 auto;
+  padding: 20px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+.card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.card p {
+  font-size: 0.9rem;
+  color: #444;
+}
+
+.btn {
+  margin-top: 1rem;
+  padding: 10px;
+  border: none;
+  background: #060535;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn:hover {
+  background: #11137a;
+}
+
+/* Setas do carrossel */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(6, 5, 53, 0.8);
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.arrow.left {
+  left: 0;
+}
+
+.arrow.right {
+  right: 0;
+}
+
+.arrow:hover {
+  background: rgba(6, 5, 53, 1);
+}
+
+/* Responsividade para telas pequenas */
+@media (max-width: 768px) {
+  .card {
+    min-width: 200px;       /* Diminuir um pouco os cards */
+    max-width: 240px;       /* Limita a largura dos cards */
+  }
+
+  .card-container {
+    gap: 12px;              /* Menor espaço entre os cards em telas pequenas */
+  }
+
+  .arrow {
+    font-size: 1.2rem;      /* Tamanho das setas fica um pouco menor */
+    padding: 0.4rem 0.6rem; /* Ajusta o tamanho do botão */
+  }
+}
+
+/* Responsividade para celulares muito pequenos */
+@media (max-width: 480px) {
+  .card-container {
+    gap: 8px;               /* Aumenta o espaçamento entre os cards em telas menores */
+  }
+
+  .card {
+    min-width: 180px;       /* Cards ainda menores em celulares pequenos */
+    max-width: 220px;
+  }
+
+  .arrow {
+    font-size: 1rem;        /* As setas ficam ainda menores */
+    padding: 0.3rem 0.5rem;
+  }
+}
